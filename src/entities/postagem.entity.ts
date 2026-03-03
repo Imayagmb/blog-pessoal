@@ -7,7 +7,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
-@Entity({ name: "tb_postagens" }) // CREATE TABLE tb_postagens
+@Entity({ name: 'tb_postagens' }) // CREATE TABLE tb_postagens
 export class Postagem {
   @PrimaryGeneratedColumn() // PRIMARY KEY AUTO_INCREMENT
   id: number;
@@ -23,6 +23,5 @@ export class Postagem {
   texto: string;
 
   @UpdateDateColumn() // REGISTRA AUTOMATICAMENTE A DATA E HORA DA ÚLTIMA ATUALIZAÇÃO DO REGISTRO
-  @Column({})
   data: Date;
 }
