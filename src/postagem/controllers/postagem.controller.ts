@@ -29,7 +29,7 @@ export class PostagemController {
     return this.postagemService.findById(id);
   }
 
-  @Get('/titulo/:titulo') 
+  @Get('/titulo/:titulo')
   @HttpCode(HttpStatus.OK) // Status de OK
   findAllByTitulo(@Param('titulo') titulo: string): Promise<Postagem[]> {
     return this.postagemService.findAllByTitulo(titulo);
@@ -37,19 +37,19 @@ export class PostagemController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  create(@Body() postagem: Postagem): Promise<Postagem>{
-    return this.postagemService.create(postagem)
+  create(@Body() postagem: Postagem): Promise<Postagem> {
+    return this.postagemService.create(postagem);
   }
 
   @Put()
   @HttpCode(HttpStatus.OK)
-  update(@Body() postagem: Postagem): Promise<Postagem>{
+  update(@Body() postagem: Postagem): Promise<Postagem> {
     return this.postagemService.update(postagem);
   }
- 
-  @Delete("/:id")
+
+  @Delete('/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  delete(@Param("id", ParseIntPipe) id: number){
+  delete(@Param('id', ParseIntPipe) id: number) {
     return this.postagemService.delete(id);
   }
 }
