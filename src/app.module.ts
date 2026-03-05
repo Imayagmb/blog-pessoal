@@ -16,6 +16,7 @@ import { TemaModule } from './tema/services/tema.module';
       database: 'db_blogpessoal',
       entities: [Postagem, Tema],
       synchronize: true,
+      logging: true,
     }),
     PostagemModule, TemaModule
   ],
