@@ -16,7 +16,11 @@ export class PostagemService {
   async findAll(): Promise<Postagem[]> {
     // Método assíncrono que retorna uma promessa de um array de postagens
     // SELECT * FROM tb_postagens
-    return this.postagemRepository.find(); // Usa o repositório para buscar todas as postagens no banco de dados e retorna o resultado
+    return this.postagemRepository.find({
+      relations:{
+        tema: true
+      }
+    }); // Usa o repositório para buscar todas as postagens no banco de dados e retorna o resultado
   }
   async findById(id: number): Promise<Postagem> {
     // SELECT * FROM tb_postagens WHERE id =?;
@@ -24,6 +28,9 @@ export class PostagemService {
       where: {
         id,
       },
+      relations: {
+        tema: true
+      }
     });
 
     if (!postagem)
@@ -37,6 +44,9 @@ export class PostagemService {
       where: {
         titulo: ILike(`%${titulo}%`),
       },
+      relations: {
+        tema: true
+      }
     });
   }
 

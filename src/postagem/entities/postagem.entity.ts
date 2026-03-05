@@ -3,9 +3,12 @@ import { IsNotEmpty, Length } from 'class-validator';
 import {
   Column,
   Entity,
+  ManyToMany,
+  ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Tema } from '../../tema/entities/tema.entity';
 
 @Entity({ name: 'tb_postagens' }) // CREATE TABLE tb_postagens
 export class Postagem {
@@ -28,4 +31,7 @@ export class Postagem {
 
   @UpdateDateColumn() // REGISTRA AUTOMATICAMENTE A DATA E HORA DA ÚLTIMA ATUALIZAÇÃO DO REGISTRO
   data: Date;
+
+   @ManyToOne(() => Tema, (tema) => tema.postagem, { onDelete: "CASCADE" })
+    tema: Tema; // chave estrangeira para a entidade tema, indicando que uma postagem pertence a um tema
 }
