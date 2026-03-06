@@ -2,6 +2,7 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Postagem } from '../entities/postagem.entity';
 import { DeleteResult, ILike, Repository } from 'typeorm';
+import { TemaService } from '../../tema/services/tema.service';
 
 // classe repository fornece métodos para realizar operações de banco de dados, como criar, ler, atualizar e excluir registros da entidade Postagem. Ao injetar o repositório, podemos usar esses métodos para gerenciar os dados relacionados às postagens no banco de dados.
 
@@ -10,6 +11,7 @@ export class PostagemService {
   constructor(
     @InjectRepository(Postagem) // INJETANDO O REPOSITÓRIO DA ENTIDADE POSTAGEM PARA QUE POSSAMOS REALIZAR OPERAÇÕES DE BANCO DE DADOS COM ELA
     private postagemRepository: Repository<Postagem>, // VARIÁVEL QUE RECEBE O REPOSITÓRIO INJETADO, PERMITINDO ACESSAR MÉTODOS PARA GERENCIAR OS DADOS DA ENTIDADE POSTAGEM NO BANCO DE DADOS
+    private readonly temaService: TemaService, //Injeta serviço de tema pra usar seus métodos dentro do serviço Postagem
   ) {}
 
   // Promise é uma promessa de que a função findAll() retornará todos os objetos da postagem
@@ -17,9 +19,9 @@ export class PostagemService {
     // Método assíncrono que retorna uma promessa de um array de postagens
     // SELECT * FROM tb_postagens
     return this.postagemRepository.find({
-      relations:{
-        tema: true
-      }
+      relations: {
+        tema: true,
+      },
     }); // Usa o repositório para buscar todas as postagens no banco de dados e retorna o resultado
   }
   async findById(id: number): Promise<Postagem> {
@@ -29,8 +31,8 @@ export class PostagemService {
         id,
       },
       relations: {
-        tema: true
-      }
+        tema: true,
+      },
     });
 
     if (!postagem)
@@ -45,12 +47,14 @@ export class PostagemService {
         titulo: ILike(`%${titulo}%`),
       },
       relations: {
-        tema: true
-      }
+        tema: true,
+      },
     });
   }
 
   async create(postagem: Postagem): Promise<Postagem> {
+    this.temaService.findById(postagem.tema.id); // Verifica se o tema existe, se não existir lança uma EXCEPTION HTTP com STATUS NOT_FOUND
+
     //INSERT INTO tb_postagens (titulo, texto) VALUES(?, ?);
     return await this.postagemRepository.save(postagem);
   }
@@ -63,6 +67,8 @@ export class PostagemService {
       );
 
     await this.findById(postagem.id);
+
+    await this.temaService.findById(postagem.tema.id);
 
     // UPDATE tb_postagens SET titulo = ?,
     // texto = ? ,
