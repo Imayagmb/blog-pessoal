@@ -53,7 +53,7 @@ export class PostagemService {
   }
 
   async create(postagem: Postagem): Promise<Postagem> {
-    this.temaService.findById(postagem.tema.id); // Verifica se o tema existe, se não existir lança uma EXCEPTION HTTP com STATUS NOT_FOUND
+    await this.temaService.findById(postagem.tema.id); // Verifica se o tema existe, se não existir lança uma EXCEPTION HTTP com STATUS NOT_FOUND
 
     //INSERT INTO tb_postagens (titulo, texto) VALUES(?, ?);
     return await this.postagemRepository.save(postagem);
