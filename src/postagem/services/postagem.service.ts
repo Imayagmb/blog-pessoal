@@ -21,6 +21,7 @@ export class PostagemService {
     return this.postagemRepository.find({
       relations: {
         tema: true,
+        usuario: true
       },
     }); // Usa o repositório para buscar todas as postagens no banco de dados e retorna o resultado
   }
@@ -32,6 +33,7 @@ export class PostagemService {
       },
       relations: {
         tema: true,
+        usuario: true
       },
     });
 
@@ -48,6 +50,7 @@ export class PostagemService {
       },
       relations: {
         tema: true,
+        usuario: true
       },
     });
   }
